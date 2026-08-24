@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For You ❤️</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+            margin: 0;
+
+            width: 100%;
+            height: 100vh;
+
+            overflow: hidden;
+
+            background: #d9a3a5;
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+
+        /* Main container */
+
+        .container {
+            width: 100%;
+
+            text-align: center;
+
+            position: relative;
+        }
+
+
+        /* Cute image */
+
+        .sticker {
+            width: 145px;
+            height: 145px;
+
+            object-fit: cover;
+
+            display: block;
+
+            margin: 0 auto 18px;
+        }
+
+
+        /* Heading */
+
+        h1 {
+            margin: 0 15px 12px;
+
+            color: #111;
+
+            font-size: 25px;
+
+            font-weight: 700;
+
+            line-height: 1.3;
+        }
+
+
+        /* Subtitle */
+
+        p {
+            margin: 0 15px 20px;
+
+            color: #222;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+        }
+
+
+        /* Buttons */
+
+        .buttons {
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 28px;
+
+            height: 55px;
+
+            position: relative;
+        }
+
+
+        button {
+            border: none;
+
+            background: #ffffff;
+
+            color: #222;
+
+            padding: 9px 20px;
+
+            min-width: 58px;
+
+            border-radius: 25px;
+
+            font-size: 13px;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 8px 18px rgba(0, 0, 0, 0.15);
+
+            transition:
+                transform 0.15s ease,
+                left 0.15s ease,
+                top 0.15s ease;
+        }
+
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+
+        /* ======================================
+           ESCAPING NO BUTTON
+        ====================================== */
+
+        #noButton {
+            position: fixed;
+
+            z-index: 9999;
+
+            transition:
+                left 0.15s ease,
+                top 0.15s ease;
+        }
+
+
+        /* ======================================
+           FINAL SCREEN
+        ====================================== */
+
+        #finalScreen {
+            display: none;
+        }
+
+
+        #finalScreen h1 {
+            font-size: 25px;
+        }
+
+
+        /* Mobile */
+
+        @media (max-width: 600px) {
+
+            .sticker {
+                width: 135px;
+                height: 135px;
+            }
+
+
+            h1 {
+                font-size: 22px;
+            }
+
+
+            p {
+                font-size: 12px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================
+         SCREEN 1
+    ====================================== -->
+
+    <div
+        class="container"
+        id="screen1"
+    >
+
+        <img
+            class="sticker"
+            src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif"
+            alt="Cute animation"
+        >
+
+
+        <h1>
+            Can we get into a relationship?
+        </h1>
+
+
+        <p>
+            I'm all yours
+        </p>
+
+
+        <div class="buttons">
+
+            <button onclick="showFinal()">
+                Yes
+            </button>
+
+
+            <button onclick="showScreen(2)">
+                No
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================
+         SCREEN 2
+    ====================================== -->
+
+    <div
+        class="container"
+        id="screen2"
+        style="display: none;"
+    >
+
+        <img
+            class="sticker"
+            src="https://media.giphy.com/media/9Y5BbDSkSTiY8/giphy.gif"
+            alt="Cute animation"
+        >
+
+
+        <h1>
+            Please think again!
+        </h1>
+
+
+        <p>
+            itni jaldi na matt bolo
+        </p>
+
+
+        <div class="buttons">
+
+            <button onclick="showFinal()">
+                Yes
+            </button>
+
+
+            <button onclick="showScreen(3)">
+                No
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================
+         SCREEN 3
+    ====================================== -->
+
+    <div
+        class="container"
+        id="screen3"
+        style="display: none;"
+    >
+
+        <img
+            class="sticker"
+            src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif"
+            alt="Cute animation"
+        >
+
+
+        <h1>
+            Ek aur baar Soch lo!
+        </h1>
+
+
+        <p>
+            kyu aisa kar rahi ho Pls Maan jao mere jaisa nahin milega kahin 
+        </p>
+
+
+        <div class="buttons">
+
+            <button onclick="showFinal()">
+                Yes
+            </button>
+
+
+            <button onclick="showScreen(4)">
+                No
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================
+         SCREEN 4
+    ====================================== -->
+
+    <div
+        class="container"
+        id="screen4"
+        style="display: none;"
+    >
+
+        <img
+            class="sticker"
+            src="https://media.giphy.com/media/OPU6wzx8JrHna/giphy.gif"
+            alt="Cute animation"
+        >
+
+
+        <h1>
+            beautiful pls Man jao na!
+            Kitna code likhwaogi bahut mehnat lagta hai
+        </h1>
+
+
+        <p>
+            bhut glt baat hai yaar
+        </p>
+
+
+        <div class="buttons">
+
+            <button onclick="showFinal()">
+                Yes
+            </button>
+
+
+            <!-- IMPORTANT:
+                 This is the button that runs away -->
+
+            <button id="noButton">
+                No
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================
+         FINAL SCREEN
+    ====================================== -->
+
+    <div
+        class="container"
+        id="finalScreen"
+    >
+
+        <img
+            class="sticker"
+            src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif"
+            alt="Cute animation"
+        >
+
+
+        <h1>
+            I knew it! You Will give us a chance.😘
+        </h1>
+
+    </div>
+
+
+
+    <script>
+
+        /* =====================================
+           SCREEN SWITCHING
+        ===================================== */
+
+        function showScreen(number) {
+
+            document
+                .getElementById("screen1")
+                .style.display = "none";
+
+
+            document
+                .getElementById("screen2")
+                .style.display = "none";
+
+
+            document
+                .getElementById("screen3")
+                .style.display = "none";
+
+
+            document
+                .getElementById("screen4")
+                .style.display = "none";
+
+
+            document
+                .getElementById("finalScreen")
+                .style.display = "none";
+
+
+            document
+                .getElementById("screen" + number)
+                .style.display = "block";
+
+
+            /*
+             * If we reach the fourth screen,
+             * prepare the No button.
+             */
+
+            if (number === 4) {
+
+                setTimeout(function () {
+
+                    moveNoButton();
+
+                }, 100);
+
+            }
+
+        }
+
+
+
+        /* =====================================
+           YES BUTTON
+        ===================================== */
+
+        function showFinal() {
+
+            document
+                .getElementById("screen1")
+                .style.display = "none";
+
+
+            document
+                .getElementById("screen2")
+                .style.display = "none";
+
+
+            document
+                .getElementById("screen3")
+                .style.display = "none";
+
+
+            document
+                .getElementById("screen4")
+                .style.display = "none";
+
+
+            document
+                .getElementById("finalScreen")
+                .style.display = "block";
+
+        }
+
+
+
+        /* =====================================
+           NO BUTTON
+        ===================================== */
+
+        const noButton =
+            document.getElementById("noButton");
+
+
+
+        function moveNoButton() {
+
+            const padding = 20;
+
+
+            const buttonWidth =
+                noButton.offsetWidth;
+
+
+            const buttonHeight =
+                noButton.offsetHeight;
+
+
+            const maxX =
+                window.innerWidth -
+                buttonWidth -
+                padding;
+
+
+            const maxY =
+                window.innerHeight -
+                buttonHeight -
+                padding;
+
+
+            const randomX =
+                padding +
+                Math.random() *
+                Math.max(
+                    1,
+                    maxX - padding
+                );
+
+
+            const randomY =
+                padding +
+                Math.random() *
+                Math.max(
+                    1,
+                    maxY - padding
+                );
+
+
+            noButton.style.left =
+                randomX + "px";
+
+
+            noButton.style.top =
+                randomY + "px";
+
+        }
+
+
+
+        /* =====================================
+           DESKTOP HOVER
+        ===================================== */
+
+        document.addEventListener(
+            "mousemove",
+            function(event) {
+
+                /*
+                 * Get the current position
+                 * of the No button.
+                 */
+
+                const rect =
+                    noButton.getBoundingClientRect();
+
+
+                const centerX =
+                    rect.left +
+                    rect.width / 2;
+
+
+                const centerY =
+                    rect.top +
+                    rect.height / 2;
+
+
+                /*
+                 * Distance between mouse
+                 * and No button.
+                 */
+
+                const distanceX =
+                    event.clientX -
+                    centerX;
+
+
+                const distanceY =
+                    event.clientY -
+                    centerY;
+
+
+                const distance =
+                    Math.sqrt(
+                        distanceX * distanceX +
+                        distanceY * distanceY
+                    );
+
+
+                /*
+                 * When the cursor gets
+                 * close to No, move it.
+                 */
+
+                if (
+                    document
+                        .getElementById("screen4")
+                        .style.display === "block"
+                    &&
+                    distance < 100
+                ) {
+
+                    moveNoButton();
+
+                }
+
+            }
+        );
+
+
+
+        /* =====================================
+           MOBILE TOUCH
+        ===================================== */
+
+        noButton.addEventListener(
+            "touchstart",
+            function(event) {
+
+                event.preventDefault();
+
+                moveNoButton();
+
+            }
+        );
+
+
+
+        /* =====================================
+           BACKUP CLICK
+        ===================================== */
+
+        noButton.addEventListener(
+            "click",
+            function(event) {
+
+                event.preventDefault();
+
+                moveNoButton();
+
+            }
+        );
+
+
+
+        /* =====================================
+           WINDOW RESIZE
+        ===================================== */
+
+        window.addEventListener(
+            "resize",
+            function() {
+
+                if (
+                    document
+                        .getElementById("screen4")
+                        .style.display === "block"
+                ) {
+
+                    moveNoButton();
+
+                }
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>
